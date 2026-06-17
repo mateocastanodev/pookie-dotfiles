@@ -6,6 +6,9 @@ vim.g.maplocalleader = ' '
 vim.o.relativenumber = true
 vim.o.number = true -- display absolute line number instead of 0
 
+-- Enable 24-bit (true) colors so colorschemes render correctly
+vim.opt.termguicolors = true
+
 -- Case-insensitive searching unless we use capital letters
 vim.o.ignorecase = true
 vim.o.smartcase = true
@@ -114,7 +117,6 @@ require('kanagawa').setup({
 })
 -- vim.cmd('colorscheme kanagawa-wave')
 -- Guts Colorscheme
-vim.opt.runtimepath:append('/Users/woutvossen/Documents/programming/guts.nvim')
 vim.cmd.colorscheme("guts")
 
 -- Rose pine Colorscheme

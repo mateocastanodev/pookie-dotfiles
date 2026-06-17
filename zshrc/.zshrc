@@ -12,9 +12,9 @@ source $ZSH/oh-my-zsh.sh
 # PyEnv
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+command -v pyenv >/dev/null && eval "$(pyenv init -)"
 
-export PATH="/Users/woutvossen/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # go commands for the cli to work
 export GOPATH="$HOME/go"
@@ -60,7 +60,13 @@ setopt SHARE_HISTORY
 setopt HIST_IGNORE_DUPS
 
 # Useful aliases
-alias cpwd='pwd | tr -d "\n" | pbcopy'
+if command -v pbcopy >/dev/null; then
+  alias cpwd='pwd | tr -d "\n" | pbcopy'
+elif command -v wl-copy >/dev/null; then
+  alias cpwd='pwd | tr -d "\n" | wl-copy'
+elif command -v xclip >/dev/null; then
+  alias cpwd='pwd | tr -d "\n" | xclip -selection clipboard'
+fi
 
 # Pi
 
